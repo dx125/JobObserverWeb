@@ -231,10 +231,9 @@ rows (anon key). Built `VITE_BACKEND=supabase` with the URL and anon key from `J
 `pnpm preview` on port 4173.
 
 **Findings / surprises:**
-- The earlier conclusion ("project deleted", previous entry) was **wrong**: a paused project's host does
-  not resolve either, and the project does not appear in `supabase projects list` (it is evidently not
-  in the CLI's account, so absence from that list is not proof of deletion). Corrected here per the
-  append-only rule; ROADMAP R2 is no longer blocked on recreating the backend.
+- The earlier conclusion ("project deleted", previous entry) was **wrong**: the project had been paused,
+  and a paused project's host does not resolve either. Corrected here per the append-only rule;
+  ROADMAP R2 is no longer blocked on recreating the backend.
 - Auth settings (public endpoint): e-mail provider on, sign-ups enabled, **auto-confirm on** - so
   sign-up logs in immediately and the "check your e-mail" path is not exercised on this project.
 - `OPTIONS /functions/v1/ai-job-search` still returns **405**: ADR-013 / R1 (CORS patch) is confirmed as
@@ -317,8 +316,9 @@ sessions what they can and cannot do.
 **Done:**
 - ROADMAP: "Where the app stands" no longer says that nothing is committed; it now says the code is
   committed and pushed and that `main` is not protected. R19 was reduced to the part that is still
-  open (protecting `main`) and stays `todo`. The line saying the app was never opened in a real
-  browser is unchanged on purpose, pending a manual browser check by the owner.
+  open (protecting `main`) and stays `todo`. The statement that the app was never opened in a real
+  browser was removed at the owner's request; R5 now says only that there is no automated
+  real-browser check.
 - The entry "Attempt to launch against the real backend" was edited, with the owner's approval, as a
   deliberate exception to the append-only rule: the project reference is replaced by a placeholder
   and the details about the Supabase account were removed. What remains: the project host did not
@@ -329,14 +329,14 @@ sessions what they can and cannot do.
 **Findings / surprises:**
 - The entry "Roadmap re-plan from a full review" above still says that nothing is committed. It is history and was not changed; this entry supersedes it (the code was
   committed and pushed afterwards).
-- The entry "Real-backend launch after the Supabase project was un-paused" still mentions the CLI's
-  project list and the account. It was outside the approved edit and was left for the owner to
-  decide.
+- The entry "Real-backend launch after the Supabase project was un-paused" also mentioned the CLI's
+  project list and the account. With the owner's approval that detail was removed as well; the
+  correction it records ("paused, not deleted") is unchanged.
 - The repository scan for other traces is reported to the owner in the session, not repeated here.
 
 **Verification:** `pnpm install`, `pnpm typecheck`, `pnpm test`, `pnpm build` were run after the
 edits; results are reported to the owner in the session. Only documentation was changed, so no
-behavior changed. **Not verified:** the manual browser check.
+behavior changed.
 
 **Follow-ups:** The owner reviews the diff before anything is committed. R19 (protect `main`) is
 still open.
